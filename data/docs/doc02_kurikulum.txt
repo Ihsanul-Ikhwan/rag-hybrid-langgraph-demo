@@ -1,0 +1,5 @@
+Kurikulum sarjana di UCN menggunakan sistem kredit semester dengan total beban lulus minimal 144 SKS. Mahasiswa menempuh 8 semester penuh untuk program reguler.
+
+Program Studi Teknik Informatika memiliki 148 SKS, program Studi Manajemen 144 SKS, dan Program Studi Akuntansi 146 SKS. Setiap mahasiswa wajib mengambil 20 SKS mata kuliah umum universitas, termasuk Pendidikan Pancasila, Kewarganegaraan, dan Bahasa Inggris Akademik.
+
+Perubahan kurikulum dievaluasi setiap 4 tahun oleh senat universitas. Mahasiswa angkatan 2025 wajib mengambil mata kuliah Kecerdasan Buatan Terapan sebagai mata kuliah pilihan wajib pada semester 5.
