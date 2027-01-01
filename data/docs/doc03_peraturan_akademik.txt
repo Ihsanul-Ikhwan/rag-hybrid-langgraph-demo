@@ -1,0 +1,5 @@
+Batas beban studi per semester ditentukan oleh Indeks Prestasi Kumulatif (IPK) mahasiswa: IPK 3,00 atau lebih dapat mengambil hingga 24 SKS; IPK 2,50 sampai 2,99 maksimal 21 SKS; IPK 2,00 sampai 2,49 maksimal 18 SKS; IPK di bawah 2,00 hanya 12 SKS.
+
+Indeks nilai UCN: A = 4, B = 3, C = 2, D = 1, E = 0. Mahasiswa dinyatakan lulus mata kuliah jika memperoleh nilai minimal C. Masa studi maksimal 14 semester dihitung sejak semester pertama.
+
+Pengambilan cuti akademik maksimal 2 semester selama masa studi dan diajukan paling lambat dua minggu sebelum semester dimulai. Mahasiswa dengan IPK di bawah 2,00 pada dua semester berturut-turut dikenai program pembinaan akademik khusus.
