@@ -1,0 +1,31 @@
+question,expected_doc,reference_answer
+Kapan Universitas Cakrawala Nusantara didirikan?,doc01_profil,17 Agustus 1998
+Di mana alamat kampus utama UCN?,doc01_profil,"Jalan Khatib Sulaiman Nomor 45, Padang"
+Siapa rektor UCN periode 2024-2028?,doc01_profil,Prof. Dr. Hendra Wijaya
+Berapa jumlah mahasiswa aktif UCN pada tahun akademik 2026/2027?,doc01_profil,9.412 orang
+Sampai kapan akreditasi institusi UCN berlaku?,doc01_profil,12 November 2029
+Berapa total SKS minimal untuk lulus sarjana di UCN?,doc02_kurikulum,144 SKS
+Berapa SKS Program Studi Teknik Informatika?,doc02_kurikulum,148 SKS
+Mata kuliah apa yang wajib diambil mahasiswa angkatan 2025 pada semester 5?,doc02_kurikulum,Kecerdasan Buatan Terapan (mata kuliah pilihan wajib)
+"Berapa SKS maksimal yang boleh diambil jika IPK 3,10?",doc03_peraturan_akademik,24 SKS
+"Berapa beban SKS maksimal mahasiswa dengan IPK 2,50-2,99?",doc03_peraturan_akademik,21 SKS
+Nilai minimal apa agar dinyatakan lulus mata kuliah?,doc03_peraturan_akademik,Nilai C
+Berapa semester batas masa studi maksimal?,doc03_peraturan_akademik,14 semester
+Berapa lama cuti akademik maksimal selama masa studi?,doc03_peraturan_akademik,2 semester
+Berapa besaran UKT Golongan II per semester?,doc04_beasiswa_ukt,Rp 2.400.000
+Apa syarat IPK untuk Beasiswa Prestasi Cakrawala?,doc04_beasiswa_ukt,"IPK minimal 3,25"
+Kapan pendaftaran beasiswa dibuka setiap tahun?,doc04_beasiswa_ukt,Bulan Februari dan Agustus
+Berapa kuota penerima Beasiswa KIP Kuliah setiap tahun?,doc04_beasiswa_ukt,150 penerima
+Jam berapa perpustakaan pusat buka pada hari Senin sampai Jumat?,doc05_perpustakaan,07.30 sampai 20.00
+Berapa denda keterlambatan buku per hari?,doc05_perpustakaan,Rp 500 per buku per hari
+Berapa lama maksimal peminjaman buku perpustakaan?,doc05_perpustakaan,14 hari (bisa diperpanjang 7 hari satu kali)
+Berapa tarif parkir mobil di kampus?,doc06_fasilitas,Rp 3.000 per sekali masuk
+Jam berapa gedung perkuliahan UCN buka?,doc06_fasilitas,Pukul 06.30
+Berapa persen kehadiran minimal untuk setiap mata kuliah?,doc07_etika_akademik,Minimal 75%
+Apa sanksi untuk plagiarisme sedang?,doc07_etika_akademik,Nilai E pada mata kuliah
+Kapan Ujian Akhir Semester genap 2026/2027 berlangsung?,doc08_kalender_2027,21 Juni sampai 2 Juli 2027
+Berapa harga tiket kereta api dari Padang ke Jakarta?,none,
+Siapa nama presiden Amerika Serikat tahun 2020?,none,
+Berapa gaji pokok rektor UCN per bulan?,none,
+Berapa jumlah satelit yang dimiliki Indonesia saat ini?,none,
+Kapan tanggal berdirinya perusahaan Gojek?,none,

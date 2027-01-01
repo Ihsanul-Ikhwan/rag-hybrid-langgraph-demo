@@ -1,0 +1,41 @@
+Membangun index: {'n_chunks': 8, 'n_docs': 8}
+ 1. [OK ] Kapan Universitas Cakrawala Nusantara didirikan?
+ 2. [OK ] Di mana alamat kampus utama UCN?
+ 3. [OK ] Siapa rektor UCN periode 2024-2028?
+ 4. [OK ] Berapa jumlah mahasiswa aktif UCN pada tahun akademik 2026/2027?
+ 5. [OK ] Sampai kapan akreditasi institusi UCN berlaku?
+ 6. [OK ] Berapa total SKS minimal untuk lulus sarjana di UCN?
+ 7. [OK ] Berapa SKS Program Studi Teknik Informatika?
+ 8. [OK ] Mata kuliah apa yang wajib diambil mahasiswa angkatan 2025 pada semest
+ 9. [OK ] Berapa SKS maksimal yang boleh diambil jika IPK 3,10?
+10. [OK ] Berapa beban SKS maksimal mahasiswa dengan IPK 2,50-2,99?
+11. [OK ] Nilai minimal apa agar dinyatakan lulus mata kuliah?
+12. [OK ] Berapa semester batas masa studi maksimal?
+13. [OK ] Berapa lama cuti akademik maksimal selama masa studi?
+14. [OK ] Berapa besaran UKT Golongan II per semester?
+15. [OK ] Apa syarat IPK untuk Beasiswa Prestasi Cakrawala?
+16. [OK ] Kapan pendaftaran beasiswa dibuka setiap tahun?
+17. [OK ] Berapa kuota penerima Beasiswa KIP Kuliah setiap tahun?
+18. [OK ] Jam berapa perpustakaan pusat buka pada hari Senin sampai Jumat?
+19. [OK ] Berapa denda keterlambatan buku per hari?
+20. [OK ] Berapa lama maksimal peminjaman buku perpustakaan?
+21. [OK ] Berapa tarif parkir mobil di kampus?
+22. [OK ] Jam berapa gedung perkuliahan UCN buka?
+23. [OK ] Berapa persen kehadiran minimal untuk setiap mata kuliah?
+24. [OK ] Apa sanksi untuk plagiarisme sedang?
+25. [OK ] Kapan Ujian Akhir Semester genap 2026/2027 berlangsung?
+26. [OK ] Berapa harga tiket kereta api dari Padang ke Jakarta?
+27. [OK ] Siapa nama presiden Amerika Serikat tahun 2020?
+28. [OK ] Berapa gaji pokok rektor UCN per bulan?
+29. [OK ] Berapa jumlah satelit yang dimiliki Indonesia saat ini?
+30. [OK ] Kapan tanggal berdirinya perusahaan Gojek?
+{
+  "total": 30,
+  "doc_hit_rate_answerable": 1.0,
+  "doc_hit": "25/25",
+  "abstain_rate_unanswerable": 1.0,
+  "abstain_on_unanswerable": "5/5",
+  "abstain_on_answerable": "1/25",
+  "all_sources_exist_in_docs": true,
+  "out_csv": "C:\\Users\\HasaN\\rag-demo\\out\\eval_results.csv"
+}
