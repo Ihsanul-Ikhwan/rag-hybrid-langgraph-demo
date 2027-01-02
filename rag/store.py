@@ -31,6 +31,11 @@ class HybridRetriever:
 
     def _vector_scores(self, qvec):
         v = np.asarray(qvec, dtype=np.float32).reshape(-1)
+        if v.shape[0] != self.matrix.shape[1]:
+            raise ValueError(
+                f"dimensi vektor query {v.shape[0]} != dimensi index {self.matrix.shape[1]} "
+                "(provider embedding tidak konsisten dengan saat index dibuat)"
+            )
         n = np.linalg.norm(v) or 1.0
         return self.matrix @ (v / n)
 

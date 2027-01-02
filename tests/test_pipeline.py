@@ -79,5 +79,66 @@ class TestRAG(unittest.TestCase):
         self.assertEqual(res["sources"], [])
 
 
+def fake_chat_verify_false(messages, **kw):
+    if "Periksa apakah jawaban" in messages[-1]["content"]:
+        return '{"supported": false}'
+    return fake_chat(messages, **kw)
+
+
+class TestTogglesAndRules(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        build_index(out_dir=__import__("pathlib").Path(cls.tmp), embedder=Embedder("hash"))
+
+    def _p(self, chat_fn=fake_chat, **kw):
+        return Pipeline(out_dir=__import__("pathlib").Path(self.tmp), embedder=Embedder("hash"),
+                        chat_fn=chat_fn, **kw)
+
+    def test_rewrite_off_uses_original_question(self):
+        p = self._p(steps={"rewrite": False}, rules={"r1_low_score_guard": False})
+        res = p.answer("Berapa SKS maksimal jika IPK 3,10?")
+        self.assertEqual(res["rewritten"], "Berapa SKS maksimal jika IPK 3,10?")
+        self.assertTrue(any(e["step"] == "rewrite" and "dimatikan" in e["action"] for e in res["trace"]))
+
+    def test_verify_off_keeps_unsupported_answer(self):
+        on = self._p(chat_fn=fake_chat_verify_false, rules={"r1_low_score_guard": False})
+        self.assertEqual(on.answer("Berapa SKS maksimal jika IPK 3,10?")["answer"], BELUM)
+        off = self._p(chat_fn=fake_chat_verify_false, steps={"verify": False},
+                      rules={"r1_low_score_guard": False})
+        self.assertEqual(off.answer("Berapa SKS maksimal jika IPK 3,10?")["answer"], "24 SKS")
+
+    def test_grade_off_and_empty_grade_rule(self):
+        p_abstain = self._p(chat_fn=fake_chat_abstain, rules={"r1_low_score_guard": False})
+        self.assertEqual(p_abstain.answer("Berapa SKS maksimal jika IPK 3,10?")["answer"], BELUM)
+        p_no_rule = self._p(chat_fn=fake_chat_abstain,
+                            rules={"r1_low_score_guard": False, "r2_empty_grade_abstain": False})
+        res = p_no_rule.answer("Berapa SKS maksimal jika IPK 3,10?")
+        self.assertEqual(res["answer"], "24 SKS")
+        p_grade_off = self._p(steps={"grade": False}, rules={"r1_low_score_guard": False})
+        self.assertEqual(p_grade_off.answer("Berapa SKS maksimal jika IPK 3,10?")["answer"], "24 SKS")
+
+    def test_trace_has_five_steps(self):
+        p = self._p(rules={"r1_low_score_guard": False})
+        res = p.answer("Berapa SKS maksimal jika IPK 3,10?")
+        self.assertEqual([e["step"] for e in res["trace"]],
+                         ["rewrite", "retrieve", "grade", "answer", "verify"])
+
+    def test_evaluate_configs_writes_csv(self):
+        from rag.evaluate import evaluate_configs
+        qs = [{"question": "Berapa SKS maksimal jika IPK 3,10?", "expected_doc": "doc03_peraturan_akademik",
+               "reference_answer": "24 SKS"},
+              {"question": "Berapa harga tiket kereta ke Jakarta?", "expected_doc": "none", "reference_answer": ""}]
+        out = evaluate_configs(lambda steps: self._p(steps=steps), questions=qs,
+                               configs={"full": {"rewrite": True, "retrieve": True, "grade": True,
+                                                 "answer": True, "verify": True},
+                                        "tanpa_verify": {"rewrite": True, "retrieve": True, "grade": True,
+                                                         "answer": True, "verify": False}},
+                               out_csv=__import__("pathlib").Path(self.tmp) / "eval_configs.csv",
+                               verbose=False)
+        self.assertEqual(len(out["configs"]), 2)
+        self.assertTrue(__import__("pathlib").Path(out["summary_csv"]).exists())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

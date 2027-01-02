@@ -55,6 +55,50 @@ streamlit run app.py
 EMBED_PROVIDER=hash python tests/test_pipeline.py
 ```
 
+## Sakelar langkah, aturan jika-maka, dan jejak log
+
+Tiap langkah bisa dinyalakan/dimatikan dari sidebar Streamlit, dari kode (`Pipeline(steps={...})`), atau dari `.env` (`STEP_REWRITE=0`, `STEP_GRADE=0`, `STEP_VERIFY=0`, dst.).
+
+| Langkah | Kalau dimatikan |
+|---|---|
+| `rewrite` | pakai pertanyaan asli apa adanya |
+| `retrieve` | tanpa kandidat → "belum ditemukan" |
+| `grade` | pakai 3 kandidat teratas hasil retrieval |
+| `answer` | langsung "belum ditemukan" |
+| `verify` | jawaban dipakai tanpa diperiksa ulang |
+
+Lima aturan jika-maka (semua bisa dimatikan lewat `RULE_<NAMA>=0`):
+
+| Aturan | Jika → maka |
+|---|---|
+| `r1_low_score_guard` | skor kandidat teratas di bawah `MIN_VSIM` (default 0,30) dan BM25 nol → "belum ditemukan" tanpa memanggil LLM |
+| `r2_empty_grade_abstain` | penilai relevansi tidak memilih potongan → "belum ditemukan" (kalau dimatikan: pakai 3 kandidat teratas) |
+| `r3_verify_unsupported` | pemeriksa jawaban menilai tidak didukung → "belum ditemukan" |
+| `r4_cited_sources_exist` | jawaban mengutip id sumber yang tidak ada di dokumen → sumber dibuang; kalau habis → "belum ditemukan" |
+| `r5_rewrite_fallback` | tulis ulang gagal/kosong → pakai pertanyaan asli |
+
+Setiap keputusan tiap langkah dicatat di `trace` (ditampilkan di expander "Jejak langkah" pada UI, dan kolom `rules_fired` di CSV evaluasi), sehingga alasan sebuah pertanyaan dijawab "belum ditemukan" bisa dilacak.
+
+## Evaluasi 6 susunan pengaturan
+
+```bash
+python scripts/evaluate.py --configs        # 30 pertanyaan × 6 konfigurasi
+python scripts/evaluate.py --configs --limit 5   # uji cepat
+```
+
+Menghasilkan `out/eval_configs.csv` (semua jawaban per konfigurasi), `out/eval_results_<config>.csv` per konfigurasi, dan `out/eval_configs_summary.csv` (tabel ringkas: dokumen tepat, abstain di luar dokumen, abstain di dalam dokumen, sumber valid).
+
+| Konfigurasi | rewrite | grade | verify |
+|---|---|---|---|
+| `full_5_langkah` | ✅ | ✅ | ✅ |
+| `tanpa_rewrite` | — | ✅ | ✅ |
+| `tanpa_grade` | ✅ | — | ✅ |
+| `tanpa_verify` | ✅ | ✅ | — |
+| `tanpa_grade_verify` | ✅ | — | — |
+| `tanpa_rewrite_grade_verify` | — | — | — |
+
+<!-- EVAL_CONFIG_RESULTS -->
+
 ## Konfigurasi (`.env`)
 
 | Variabel | Nilai | Keterangan |
@@ -65,6 +109,9 @@ EMBED_PROVIDER=hash python tests/test_pipeline.py
 | `EMBED_PROVIDER` | `gemini` / `openai` / `hash` | `hash` = offline (hanya untuk tes) |
 | `EMBED_MODEL` | default `gemini-embedding-001` | |
 | `TOP_K`, `HYBRID_K`, `CHUNK_CHARS`, `CHUNK_OVERLAP` | 8, 12, 900, 150 | |
+| `STEP_REWRITE`, `STEP_GRADE`, `STEP_VERIFY` | `1`/`0` | sakelar langkah awal (bisa diubah di sidebar UI) |
+| `RULE_R1_LOW_SCORE_GUARD` … `RULE_R5_REWRITE_FALLBACK` | `1`/`0` | sakelar 5 aturan jika-maka |
+| `MIN_VSIM` | `0.30` | ambang skor untuk aturan `r1_low_score_guard` |
 
 ## Catatan untuk versi produksi
 
